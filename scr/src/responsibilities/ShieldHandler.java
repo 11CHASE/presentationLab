@@ -2,8 +2,8 @@ package responsibilities;
 
 /**
  * -----------------------------------------------------------------------------
- * Class Name: ApplyDamageResponsibility
- * Description: handles applying damage
+ * Class Name: ShieldResponsibility
+ * Description: handle the shiled responsibilites
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
@@ -11,11 +11,14 @@ package responsibilities;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class ApplyDamageResponsibility extends AbstractResponsibility{
+public class ShieldHandler implements Handler {
+
     @Override
     public void handle() {
     }
+
     @Override
     public void setNext() {
     }
+
 }
