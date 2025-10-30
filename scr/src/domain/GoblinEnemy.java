@@ -11,5 +11,8 @@ package domain;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class Enemy extends AbstractPlayer{
+public class GoblinEnemy extends AbstractPlayer{
+    public GoblinEnemy(){
+        super();
+    }
 }

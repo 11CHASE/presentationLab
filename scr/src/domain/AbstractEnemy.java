@@ -2,14 +2,14 @@ package domain;
 
 /**
  * -----------------------------------------------------------------------------
- * Class Name: Player
- * Description: handle player actions
+ * Class Name: AbstractEnemy
+ * Description: abstract class for enemies
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
  * @version 1.0
- * @since 10/29/25
+ * @since 10/30/25
  * -----------------------------------------------------------------------------
  */
-public class Player extends AbstractPlayer{
+public class AbstractEnemy {
 }

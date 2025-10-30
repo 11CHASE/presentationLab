@@ -12,4 +12,18 @@ package domain;
  * -----------------------------------------------------------------------------
  */
 public class TurnManager {
+    private boolean isPlayerTurn;
+
+    public TurnManager(){
+        isPlayerTurn = true;
+    }
+
+    public void switchTurns(){
+        if(isPlayerTurn){isPlayerTurn=false;}
+        if(!isPlayerTurn){isPlayerTurn=true;}
+    }
+
+    public boolean isPlayerTurn(){
+        return isPlayerTurn;
+    }
 }
