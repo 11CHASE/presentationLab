@@ -11,7 +11,7 @@ package responsibilities;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class HealResponsibility extends AbstractResponsibility{
+public class HealHandler implements Handler {
     @Override
     public void handle() {
     }

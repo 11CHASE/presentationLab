@@ -1,8 +1,9 @@
 package responsibilities;
+
 /**
  * -----------------------------------------------------------------------------
- * Class Name: AbstractResponsibility
- * Description: framework for the responsibility classes
+ * Class Name: ApplyDamageResponsibility
+ * Description: handles applying damage
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
@@ -10,7 +11,7 @@ package responsibilities;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class AbstractResponsibility implements  DefaultResponsibility{
+public class ApplyDamageHandler implements Handler {
     @Override
     public void handle() {
     }
