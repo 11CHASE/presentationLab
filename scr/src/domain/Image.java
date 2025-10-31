@@ -16,7 +16,12 @@ public enum Image {
     MAGE("images/Magic Hero.png"),
     
     GOBLIN("images/Sword Enemy.png"),
-    BIRD("images/Flying Enemy.png");
+    BIRD("images/Flying Enemy.png"),
+
+    BACKGROUND("images/Background"),
+    FIREBALL("images/Fireball.png"),
+    HEAL_SPARKLE("images/Heal Sparkle.png"),
+    TURN_INDICATOR("images/Turn Indicator.png");
 
     private final String imagePath;
 

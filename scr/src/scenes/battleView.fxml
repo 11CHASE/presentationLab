@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="465.5" prefWidth="700.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <ImageView fitHeight="465.5" fitWidth="700.0">
+         <image>
+            <Image url="@../images/Background.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="124.0" fitWidth="116.0" layoutX="123.0" layoutY="296.0">
+         <image>
+            <Image url="@../images/Sword%20Hero.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="124.0" fitWidth="116.0" layoutX="37.0" layoutY="262.0">
+         <image>
+            <Image url="@../images/Magic%20Hero.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="107.0" fitWidth="107.0" layoutX="436.0" layoutY="313.0">
+         <image>
+            <Image url="@../images/Sword%20Enemy.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="115.0" fitWidth="116.0" layoutX="469.0" layoutY="189.0">
+         <image>
+            <Image url="@../images/Flying%20Enemy.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="88.0" fitWidth="132.0" layoutX="115.0" layoutY="376.0">
+         <image>
+            <Image url="@../images/Turn%20Indicator.png" />
+         </image>
+      </ImageView>
+   </children>
+</AnchorPane>
