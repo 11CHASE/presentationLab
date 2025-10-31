@@ -18,4 +18,10 @@ public class MagicPlayer extends AbstractPlayer{
     public MagicPlayer(){
         super();
     }
+
+    @Override
+    Image getImage() {
+        return IMAGE;
+    }
+
 }
