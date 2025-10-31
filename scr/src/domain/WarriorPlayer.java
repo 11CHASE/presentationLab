@@ -11,10 +11,15 @@ package domain;
  * @since 10/30/25
  * -----------------------------------------------------------------------------
  */
-public class WarriorPlayer {
+public class WarriorPlayer extends AbstractPlayer {
     private final Image IMAGE = Image.WARRIOR;
 
     public WarriorPlayer(){
         super();
+    }
+
+    @Override
+    Image getImage() {
+        return IMAGE;
     }
 }

@@ -18,4 +18,9 @@ public class GoblinEnemy extends AbstractEnemy{
     public GoblinEnemy(){
         super();
     }
+
+    @Override
+    Image getImage() {
+        return IMAGE;
+    }
 }

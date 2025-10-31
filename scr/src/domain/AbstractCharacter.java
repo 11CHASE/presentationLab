@@ -11,7 +11,7 @@ package domain;
  * @since 10/30/25
  * -----------------------------------------------------------------------------
  */
-public class AbstractCharacter {
+public abstract class AbstractCharacter {
     protected int maxHealth = 100;
     protected int health;
 
@@ -30,4 +30,6 @@ public class AbstractCharacter {
     public int getHealth(){
         return health;
     }
+
+    abstract Image getImage();
 }

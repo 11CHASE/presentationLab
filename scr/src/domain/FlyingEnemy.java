@@ -18,4 +18,9 @@ public class FlyingEnemy extends AbstractEnemy{
     public FlyingEnemy(){
         super();
     }
+
+    @Override
+    Image getImage() {
+        return IMAGE;
+    }
 }

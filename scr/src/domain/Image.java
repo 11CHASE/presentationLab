@@ -12,6 +12,9 @@ package domain;
  * -----------------------------------------------------------------------------
  */
 public enum Image {
+    FIREBALL("images/Fireball.png"),
+    BACKGROUND("images/Background.png"),
+
     WARRIOR("images/Sword Hero.png"),
     MAGE("images/Magic Hero.png"),
     
