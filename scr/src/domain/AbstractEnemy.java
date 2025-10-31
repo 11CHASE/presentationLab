@@ -11,5 +11,8 @@ package domain;
  * @since 10/30/25
  * -----------------------------------------------------------------------------
  */
-public class AbstractEnemy {
+public class AbstractEnemy extends AbstractCharacter{
+    public AbstractEnemy() {
+        super();
+    }
 }

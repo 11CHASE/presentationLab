@@ -11,7 +11,10 @@ package domain;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class GoblinEnemy extends AbstractPlayer{
+public class GoblinEnemy extends AbstractEnemy{
+    private final Image IMAGE = Image.GOBLIN;
+
+
     public GoblinEnemy(){
         super();
     }

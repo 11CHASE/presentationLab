@@ -11,23 +11,8 @@ package domain;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public abstract class AbstractPlayer {
-    protected int maxHealth = 100;
-    protected int health;
-
+public abstract class AbstractPlayer extends AbstractCharacter{
     public AbstractPlayer(){
-        this.health = maxHealth;
-    }
-
-    public void heal(int amount){
-        health+=amount;
-    }
-
-    public void takeDamage(int amount){
-        health-=amount;
-    }
-
-    public int getHealth(){
-        return health;
+        super();
     }
 }

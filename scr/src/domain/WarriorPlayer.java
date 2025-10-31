@@ -11,5 +11,10 @@ package domain;
  * @since 10/30/25
  * -----------------------------------------------------------------------------
  */
-public class SwordPlayer {
+public class WarriorPlayer {
+    private final Image IMAGE = Image.WARRIOR;
+
+    public WarriorPlayer(){
+        super();
+    }
 }

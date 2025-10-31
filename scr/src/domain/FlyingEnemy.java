@@ -11,6 +11,11 @@ package domain;
  * @since 10/30/25
  * -----------------------------------------------------------------------------
  */
-public class FlyingEnemy extends AbstractPlayer{
+public class FlyingEnemy extends AbstractEnemy{
+    private final Image IMAGE = Image.BIRD;
 
+
+    public FlyingEnemy(){
+        super();
+    }
 }

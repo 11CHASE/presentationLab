@@ -1,0 +1,30 @@
+package domain;
+
+/**
+ * -----------------------------------------------------------------------------
+ * Enum Name: Images
+ * Description: store image data
+ *
+ * @author German Garrido-Lestache Belinchon
+ * garrido-lestachebeli
+ * @version 1.0
+ * @since 10/30/25
+ * -----------------------------------------------------------------------------
+ */
+public enum Image {
+    WARRIOR("images/Sword Hero.png"),
+    MAGE("images/Magic Hero.png"),
+    
+    GOBLIN("images/Sword Enemy.png"),
+    BIRD("images/Flying Enemy.png");
+
+    private final String imagePath;
+
+    Image(String imagePath) {
+        this.imagePath = imagePath;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+}

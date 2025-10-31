@@ -12,6 +12,9 @@ package domain;
  * -----------------------------------------------------------------------------
  */
 public class MagicPlayer extends AbstractPlayer{
+    private final Image IMAGE = Image.MAGE;
+
+
     public MagicPlayer(){
         super();
     }
