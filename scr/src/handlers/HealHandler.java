@@ -1,9 +1,9 @@
-package responsibilities;
+package handlers;
 
 /**
  * -----------------------------------------------------------------------------
- * Class Name: ShieldResponsibility
- * Description: handle the shiled responsibilites
+ * Class Name: HealResponsibility
+ * Description: handles healing the player
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
@@ -11,14 +11,11 @@ package responsibilities;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class ShieldHandler implements Handler {
-
+public class HealHandler implements Handler {
     @Override
     public void handle() {
     }
-
     @Override
     public void setNext() {
     }
-
 }

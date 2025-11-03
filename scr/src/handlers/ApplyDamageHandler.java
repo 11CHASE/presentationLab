@@ -1,9 +1,9 @@
-package domain;
+package handlers;
 
 /**
  * -----------------------------------------------------------------------------
- * Class Name: Controller
- * Description: handle fxml
+ * Class Name: ApplyDamageResponsibility
+ * Description: handles applying damage
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
@@ -11,5 +11,11 @@ package domain;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class Controller {
+public class ApplyDamageHandler implements Handler {
+    @Override
+    public void handle() {
+    }
+    @Override
+    public void setNext() {
+    }
 }

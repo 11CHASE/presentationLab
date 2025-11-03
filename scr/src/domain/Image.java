@@ -14,17 +14,14 @@ package domain;
 public enum Image {
     FIREBALL("images/Fireball.png"),
     BACKGROUND("images/Background.png"),
+    HEAL_SPARKLE("images/Heal Sparkle.png"),
+    TURN_INDICATOR("images/Turn Indicator.png"),
 
     WARRIOR("images/Sword Hero.png"),
     MAGE("images/Magic Hero.png"),
     
     GOBLIN("images/Sword Enemy.png"),
-    BIRD("images/Flying Enemy.png"),
-
-    BACKGROUND("images/Background"),
-    FIREBALL("images/Fireball.png"),
-    HEAL_SPARKLE("images/Heal Sparkle.png"),
-    TURN_INDICATOR("images/Turn Indicator.png");
+    BIRD("images/Flying Enemy Pos1.png");
 
     private final String imagePath;
 

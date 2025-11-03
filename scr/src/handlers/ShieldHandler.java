@@ -1,9 +1,9 @@
-package responsibilities;
+package handlers;
 
 /**
  * -----------------------------------------------------------------------------
- * Interface Name: DefaultResponsibility
- * Description: responsibility interface
+ * Class Name: ShieldResponsibility
+ * Description: handle the shiled responsibilites
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
@@ -11,7 +11,14 @@ package responsibilities;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public interface Handler {
-    public void handle();
-    public void setNext();
+public class ShieldHandler implements Handler {
+
+    @Override
+    public void handle() {
+    }
+
+    @Override
+    public void setNext() {
+    }
+
 }

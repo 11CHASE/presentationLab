@@ -1,9 +1,9 @@
-package responsibilities;
+package handlers;
 
 /**
  * -----------------------------------------------------------------------------
- * Class Name: ApplyDamageResponsibility
- * Description: handles applying damage
+ * Interface Name: DefaultResponsibility
+ * Description: responsibility interface
  *
  * @author German Garrido-Lestache Belinchon
  * garrido-lestachebeli
@@ -11,11 +11,7 @@ package responsibilities;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class ApplyDamageHandler implements Handler {
-    @Override
-    public void handle() {
-    }
-    @Override
-    public void setNext() {
-    }
+public interface Handler {
+    public void handle();
+    public void setNext();
 }
