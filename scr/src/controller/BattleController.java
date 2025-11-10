@@ -7,16 +7,15 @@
  */
 package controller;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.fxml.FXML;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.util.Duration;
-import javafx.application.Platform;
+import javafx.animation.*;
 import javafx.geometry.Bounds;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.util.Duration;
+import javafx.fxml.FXML;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.application.Platform;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -60,6 +59,12 @@ public class BattleController {
 
     private Image heroSwordPos1Img;
     private Image heroSwordPos2Img;
+    private Image heroSwordDashImg;
+    private Image heroSwordSlashPos1Img;
+    private Image heroSwordSlashPos2Img;
+    private Image heroSwordStabbingImg;
+    private Image heroSwordShieldingImg;
+    private boolean swordHeroShielding = false;
 
     private Image heroMagicPos1Img;
     private Image heroMagicPos2Img;
@@ -76,20 +81,32 @@ public class BattleController {
     private boolean heroSwordFrame1 = true;
     private boolean heroMagicFrame1 = true;
     private boolean swordHeroTurn = true;
+    private double swordHeroBaseX;
+    private double swordHeroBaseY;
+    private boolean goblinDead = false;
+    private boolean swordHeroInAttack = false;
+    private double swordHeroOriginalViewOrder = 0.0;
+    private static final double STAB_SCALE = 1.6;
+    private static final double STAB_CONTACT_SHIFT = 40;
 
     /**
      *
      */
     @FXML
     public void initialize() {
-        wingUpImg   = new Image(getClass().getResource("/images/Flying Enemy Pos1.png").toExternalForm());
-        wingDownImg = new Image(getClass().getResource("/images/Flying Enemy Pos2.png").toExternalForm());
-        swordPos1Img = new Image(getClass().getResource("/images/Sword Enemy Pos1.png").toExternalForm());
-        swordPos2Img = new Image(getClass().getResource("/images/Sword Enemy Pos2.png").toExternalForm());
-        heroSwordPos1Img = new Image(getClass().getResource("/images/Sword Hero Pos1.png").toExternalForm());
-        heroSwordPos2Img = new Image(getClass().getResource("/images/Sword Hero Pos2.png").toExternalForm());
-        heroMagicPos1Img = new Image(getClass().getResource("/images/Magic Hero Pos1.png").toExternalForm());
-        heroMagicPos2Img = new Image(getClass().getResource("/images/Magic Hero Pos2.png").toExternalForm());
+        wingUpImg   = new Image(getClass().getResource("/images/FlyingEnemy/Flying Enemy Pos1.png").toExternalForm());
+        wingDownImg = new Image(getClass().getResource("/images/FlyingEnemy/Flying Enemy Pos2.png").toExternalForm());
+        swordPos1Img = new Image(getClass().getResource("/images/SwordEnemy/Sword Enemy Pos1.png").toExternalForm());
+        swordPos2Img = new Image(getClass().getResource("/images/SwordEnemy/Sword Enemy Pos2.png").toExternalForm());
+        heroSwordPos1Img = new Image(getClass().getResource("/images/SwordHero/Sword Hero Pos1.png").toExternalForm());
+        heroSwordPos2Img = new Image(getClass().getResource("/images/SwordHero/Sword Hero Pos2.png").toExternalForm());
+        heroMagicPos1Img = new Image(getClass().getResource("/images/MagicHero/Magic Hero Pos1.png").toExternalForm());
+        heroMagicPos2Img = new Image(getClass().getResource("/images/MagicHero/Magic Hero Pos2.png").toExternalForm());
+        heroSwordDashImg = new Image(getClass().getResource("/images/SwordHero/Sword Hero Dashing.png").toExternalForm());
+        heroSwordSlashPos1Img = new Image(getClass().getResource("/images/SwordHero/Sword Hero Slash Pos1.png").toExternalForm());
+        heroSwordSlashPos2Img = new Image(getClass().getResource("/images/SwordHero/Sword Hero Slash Pos2.png").toExternalForm());
+        heroSwordStabbingImg = new Image(getClass().getResource("/images/SwordHero/Sword Hero Stabbing.png").toExternalForm());
+        heroSwordShieldingImg = new Image(getClass().getResource("/images/SwordHero/Sword Hero Shielding.png").toExternalForm());
 
         if (flyingEnemy.getImage() == null) {
             flyingEnemy.setImage(wingUpImg);
@@ -108,6 +125,24 @@ public class BattleController {
 
         startFlapAnimation();
         Platform.runLater(() -> positionIndicatorUnder(swordHero));
+        Platform.runLater(() -> {
+            swordHeroBaseX = swordHero.getLayoutX();
+            swordHeroBaseY = swordHero.getLayoutY();
+        });
+
+        slashIcon.setOnMouseClicked(e -> {
+            if (swordHeroTurn) {
+                playSwordSlashAnimation();
+            }
+        });
+
+        stabIcon.setOnMouseClicked(e -> {
+            if (swordHeroTurn) playSwordStabAnimation();
+        });
+
+        shieldIcon.setOnMouseClicked(e -> {
+            if (swordHeroTurn) activateSwordShield();
+        });
 
         assignAbilitiesForCurrentTurn();
         wireAbilityHoverHandlers(slashIcon);
@@ -120,6 +155,10 @@ public class BattleController {
         swordHeroTurn = !swordHeroTurn;
         if (swordHeroTurn) {
             positionIndicatorUnder(swordHero);
+            if (swordHeroShielding) {
+                swordHeroShielding = false;
+                swordHero.setImage(heroSwordPos1Img);
+            }
             slashIcon.setImage(new Image(getClass().getResource("/images/icons/Slash Icon.PNG").toExternalForm()));
             stabIcon.setImage(new Image(getClass().getResource("/images/icons/Stab Icon.png").toExternalForm()));
             shieldIcon.setImage(new Image(getClass().getResource("/images/icons/Shield Icon.PNG").toExternalForm()));
@@ -185,7 +224,7 @@ public class BattleController {
     }
 
     /**
-     * Positions the info panel near the icon (and mouse), clamping a bit into the scene.
+     * Positions the info panel near the icon.
      */
     private void positionAbilityPaneNear(ImageView icon, double sceneX, double sceneY) {
         Bounds b = icon.getBoundsInParent();
@@ -193,6 +232,159 @@ public class BattleController {
         double y = b.getMinY() + 25;
         abilityInfoPane.setLayoutX(x);
         abilityInfoPane.setLayoutY(y);
+    }
+
+    @FXML
+    public void onKillGoblin() {
+        goblinDead = true;
+        if (swordEnemy != null) {
+            swordEnemy.setVisible(false);
+            swordEnemy.setManaged(false);
+        }
+    }
+
+    private void playSwordSlashAnimation() {
+        abilityInfoPane.setVisible(false);
+        swordHeroInAttack = true;
+
+        Bounds goblinB = swordEnemy.getBoundsInParent();
+        Bounds heroB   = swordHero.getBoundsInParent();
+
+        double margin = -50;
+        double targetX = goblinB.getMinX() - heroB.getWidth() - margin;
+        double targetY = swordHero.getLayoutY();
+
+        swordHero.setImage(heroSwordDashImg);
+        swordHeroOriginalViewOrder = swordHero.getViewOrder();
+        swordHero.setViewOrder(-1.0);
+        TranslateTransition dash = new TranslateTransition(Duration.millis(600), swordHero);
+        dash.setFromX(0);
+        dash.setToX(targetX - swordHeroBaseX);
+        dash.setFromY(0);
+        dash.setToY(0);
+
+        PauseTransition holdSlash1 = new PauseTransition(Duration.millis(300));
+        dash.setOnFinished(ev -> {
+            swordHero.setImage(heroSwordSlashPos1Img);
+            holdSlash1.play();
+        });
+
+        PauseTransition holdSlash2 = new PauseTransition(Duration.millis(400));
+        holdSlash1.setOnFinished(ev -> {
+            swordHero.setImage(heroSwordSlashPos2Img);
+            playEnemyHitShake();
+            holdSlash2.play();
+        });
+
+        PauseTransition snapBack = new PauseTransition(Duration.millis(600));
+        holdSlash2.setOnFinished(ev -> {
+            swordHero.setImage(heroSwordPos1Img);
+            swordHero.setTranslateX(0);
+            swordHero.setTranslateY(0);
+            swordHero.setLayoutX(swordHeroBaseX);
+            swordHero.setLayoutY(swordHeroBaseY);
+            swordHero.setViewOrder(swordHeroOriginalViewOrder);
+            swordHeroInAttack = false;
+
+            if (goblinDead) {
+                showTemporaryMessage("Out of Range",
+                        "The Sword Hero could not reach the Flying Enemy.");
+            }
+        });
+
+        dash.play();
+    }
+
+    private void playSwordStabAnimation() {
+        if (swordHeroInAttack) return;
+        abilityInfoPane.setVisible(false);
+        swordHeroInAttack = true;
+
+        double originalView = swordHero.getViewOrder();
+        swordHero.setViewOrder(-1.0);
+
+        Bounds goblinB = swordEnemy.getBoundsInParent();
+        Bounds heroB   = swordHero.getBoundsInParent();
+        double margin = -0.0;
+        double targetX = goblinB.getMinX() - heroB.getWidth() - margin;
+
+        swordHero.setImage(heroSwordDashImg);
+        TranslateTransition dash = new TranslateTransition(Duration.millis(600), swordHero);
+        dash.setInterpolator(Interpolator.EASE_BOTH);
+        dash.setFromX(0);
+        dash.setToX(targetX - swordHeroBaseX);
+        dash.setFromY(0);
+        dash.setToY(0);
+
+        PauseTransition holdStab = new PauseTransition(Duration.millis(400));
+        dash.setOnFinished(ev -> {
+            swordHero.setImage(heroSwordStabbingImg);
+            swordHero.setScaleX(STAB_SCALE);
+            swordHero.setScaleY(STAB_SCALE);
+            swordHero.setTranslateX(swordHero.getTranslateX() + STAB_CONTACT_SHIFT);
+            playEnemyHitShake();
+            holdStab.play();
+        });
+
+        holdStab.setOnFinished(ev -> {
+            swordHero.setImage(heroSwordPos1Img);
+            swordHero.setTranslateX(0);
+            swordHero.setTranslateY(0);
+            swordHero.setLayoutX(swordHeroBaseX);
+            swordHero.setLayoutY(swordHeroBaseY);
+            swordHero.setScaleX(1.0);
+            swordHero.setScaleY(1.0);
+
+            swordHero.setViewOrder(originalView);
+            swordHeroInAttack = false;
+
+            if (goblinDead) {
+                showTemporaryMessage("Out of Range",
+                    "The Sword Hero could not reach the Flying Enemy.");
+            }
+        });
+
+        dash.play();
+    }
+
+    private void activateSwordShield() {
+        abilityInfoPane.setVisible(false);
+
+        swordHeroShielding = true;
+        swordHeroInAttack = false;
+        swordHero.setImage(heroSwordShieldingImg);
+    }
+
+    private void playEnemyHitShake() {
+        if (!swordEnemy.isVisible()) return;
+
+        TranslateTransition t1 = new TranslateTransition(Duration.millis(40), swordEnemy);
+        t1.setFromX(0);  t1.setToX(8);
+
+        TranslateTransition t2 = new TranslateTransition(Duration.millis(40), swordEnemy);
+        t2.setFromX(8);  t2.setToX(-6);
+
+        TranslateTransition t3 = new TranslateTransition(Duration.millis(40), swordEnemy);
+        t3.setFromX(-6); t3.setToX(0);
+
+        t1.setOnFinished(e -> t2.play());
+        t2.setOnFinished(e -> t3.play());
+        t1.play();
+    }
+
+    private void showTemporaryMessage(String title, String msg) {
+        abilityTitle.setText(title);
+        abilityDesc.setText(msg);
+        abilityInfoPane.setVisible(true);
+
+        double x = (abilityInfoPane.getParent().getLayoutBounds().getWidth()  - abilityInfoPane.getPrefWidth()) / 2.0;
+        double y = (abilityInfoPane.getParent().getLayoutBounds().getHeight() - 100.0);
+        abilityInfoPane.setLayoutX(x);
+        abilityInfoPane.setLayoutY(y);
+
+        PauseTransition hide = new PauseTransition(Duration.millis(2500));
+        hide.setOnFinished(e -> abilityInfoPane.setVisible(false));
+        hide.play();
     }
 
     /**
@@ -225,12 +417,26 @@ public class BattleController {
                 if (swordFrame1)  { swordFrame1 = false; swordEnemy.setImage(swordPos2Img); }
             }
 
-            if (((int)(t * heroToggleHz)) % 2 == 0) {
-                if (!heroSwordFrame1) { heroSwordFrame1 = true;  swordHero.setImage(heroSwordPos1Img); }
-                if (!heroMagicFrame1) { heroMagicFrame1 = true;  magicHero.setImage(heroMagicPos1Img); }
-            } else {
-                if (heroSwordFrame1)  { heroSwordFrame1 = false; swordHero.setImage(heroSwordPos2Img); }
-                if (heroMagicFrame1)  { heroMagicFrame1 = false; magicHero.setImage(heroMagicPos2Img); }
+            if (!swordHeroInAttack && !swordHeroShielding) {
+                if (((int) (t * heroToggleHz)) % 2 == 0) {
+                    if (!heroSwordFrame1) {
+                        heroSwordFrame1 = true;
+                        swordHero.setImage(heroSwordPos1Img);
+                    }
+                    if (!heroMagicFrame1) {
+                        heroMagicFrame1 = true;
+                        magicHero.setImage(heroMagicPos1Img);
+                    }
+                } else {
+                    if (heroSwordFrame1) {
+                        heroSwordFrame1 = false;
+                        swordHero.setImage(heroSwordPos2Img);
+                    }
+                    if (heroMagicFrame1) {
+                        heroMagicFrame1 = false;
+                        magicHero.setImage(heroMagicPos2Img);
+                    }
+                }
             }
         }));
         flapLoop.setCycleCount(Timeline.INDEFINITE);
