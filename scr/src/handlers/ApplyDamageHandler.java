@@ -14,8 +14,11 @@ package handlers;
 public class ApplyDamageHandler implements Handler {
     @Override
     public void handle() {
+
     }
+
     @Override
     public void setNext() {
+
     }
 }

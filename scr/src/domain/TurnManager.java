@@ -1,5 +1,7 @@
 package domain;
 
+import java.util.ArrayList;
+
 /**
  * -----------------------------------------------------------------------------
  * Class Name: TurnManager
@@ -12,18 +14,40 @@ package domain;
  * -----------------------------------------------------------------------------
  */
 public class TurnManager {
-    private boolean isPlayerTurn;
+    private ArrayList<AbstractCharacter> currentTurn = new ArrayList<>();
+    // arraylist filled with the 4 characters
 
-    public TurnManager(){
-        isPlayerTurn = true;
+    private int currentTurnIndex = 0;
+
+    public TurnManager(AbstractCharacter warrior,
+                       AbstractCharacter mage,
+                       AbstractCharacter goblin,
+                       AbstractCharacter bird){
+
+        currentTurn.add(warrior);
+        currentTurn.add(mage);
+        currentTurn.add(goblin);
+        currentTurn.add(bird);
     }
 
     public void switchTurns(){
-        if(isPlayerTurn){isPlayerTurn=false;}
-        if(!isPlayerTurn){isPlayerTurn=true;}
+        if (currentTurnIndex == 3){currentTurnIndex = 0;}
+        else {currentTurnIndex++;}
+    }
+
+    public AbstractCharacter getCurrentTurn(){
+        return currentTurn.get(currentTurnIndex);
     }
 
     public boolean isPlayerTurn(){
-        return isPlayerTurn;
+        return currentTurnIndex > 2;
+    }
+
+    public boolean isWarriorTurn(){
+        return (currentTurn.get(currentTurnIndex)) instanceof WarriorPlayer;
+    }
+
+    public boolean isMageTurn(){
+        return (currentTurn.get(currentTurnIndex)) instanceof MagicPlayer;
     }
 }

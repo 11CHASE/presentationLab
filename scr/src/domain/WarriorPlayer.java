@@ -14,9 +14,14 @@ package domain;
 public class WarriorPlayer extends AbstractPlayer {
     private final Image IMAGE = Image.WARRIOR;
 
-    public WarriorPlayer(){
-        super();
-    }
+    public WarriorPlayer(){}
+
+    public void slash(){}
+
+    public void stab(){}
+
+    public void shield(){}
+
 
     @Override
     Image getImage() {

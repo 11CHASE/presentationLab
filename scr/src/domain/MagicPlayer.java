@@ -19,6 +19,18 @@ public class MagicPlayer extends AbstractPlayer{
         super();
     }
 
+    public void fireball(){
+        
+    }
+
+    public void bolt(){
+
+    }
+
+    public void heal(){
+
+    }
+
     @Override
     Image getImage() {
         return IMAGE;
