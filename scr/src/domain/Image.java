@@ -21,7 +21,7 @@ public enum Image {
     MAGE("images/Magic Hero.png"),
     
     GOBLIN("images/Sword Enemy.png"),
-    BIRD("images/Flying Enemy Pos1.png");
+    BIRD("images/FlyingEnemy/Flying Enemy Pos1.png");
 
     private final String imagePath;
 
