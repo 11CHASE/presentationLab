@@ -55,6 +55,7 @@
          </image>
       </ImageView>
        <Button text="Switch Turns" layoutX="560.0" layoutY="16.0" onAction="#onSwitchTurns"/>
+       <Button text="Kill Goblin"  layoutX="560.0" layoutY="48.0" onAction="#onKillGoblin"/>
        <AnchorPane fx:id="abilityInfoPane"
                   visible="false"
                   mouseTransparent="true"

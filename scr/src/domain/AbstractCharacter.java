@@ -13,7 +13,12 @@ package domain;
  */
 public abstract class AbstractCharacter {
     protected int maxHealth = 100;
+    protected int shield = 0;
     protected int health;
+    protected int attackMultiplier = 1;
+    protected boolean Stunned = false;
+    protected boolean dead = false;
+    protected int healAmount = 10;
 
     public AbstractCharacter(){
         this.health = maxHealth;
@@ -32,4 +37,37 @@ public abstract class AbstractCharacter {
     }
 
     abstract Image getImage();
+
+    public void setShield(int shield){
+        this.shield=shield;
+    }
+    public int getShield() {return shield;}
+
+    public int getAttackMultiplier() {
+        return attackMultiplier;
+    }
+
+    public void setAttackMultiplier(int attackMultiplier) {
+        this.attackMultiplier = attackMultiplier;
+    }
+
+    public void setStunned(boolean stunned){this.Stunned=stunned;}
+
+    public boolean isStunned() {
+        return Stunned;
+    }
+
+    public boolean isDead(){return dead;}
+
+    public void setDead() {
+        this.dead = true;
+    }
+
+    public int getHealAmount() {
+        return healAmount;
+    }
+
+    public int getMaxHealth(){
+        return maxHealth;
+    }
 }

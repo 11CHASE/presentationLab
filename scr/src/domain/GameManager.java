@@ -1,5 +1,8 @@
 package domain;
 
+import handlers.ActionChainFactory;
+import handlers.Handler;
+
 /**
  * -----------------------------------------------------------------------------
  * Class Name: GameManager
@@ -17,41 +20,83 @@ public class GameManager {
     private GoblinEnemy goblin;
     private FlyingEnemy bird;
 
+    private ActionChainFactory factory = new ActionChainFactory();
+
+    private boolean isPlayerTurn;
+    private boolean mageTakenTurn;
+    private boolean warriorTakenTurn;
+
     private TurnManager turnManager;
+
 
     public GameManager(WarriorPlayer warrior,
                        MagicPlayer mage,
                        GoblinEnemy goblin,
-                       FlyingEnemy bird){
+                       FlyingEnemy bird) {
         this.warrior = warrior;
         this.mage = mage;
         this.goblin = goblin;
         this.bird = bird;
 
-        turnManager = new TurnManager(
-                warrior,
-                mage,
-                goblin,
-                bird);
+        isPlayerTurn = true;
     }
 
-    public void takeTurn(){
+    public void warriorSlash(AbstractEnemy selectedEnemy) {
+        if (warriorTakenTurn || !isPlayerTurn) {
+            return;
+        }
+
+        Action slash = new Action(warrior, selectedEnemy);
+        slash.setBaseDamage(warrior.getSlashDamage());
+
+        Handler chain = factory.createAttackChain();
+        chain.handle(slash);
+    }
+
+    public void warriorStab() {
+        if (warriorTakenTurn || !isPlayerTurn) {
+            return;
+        }
 
     }
 
-    public boolean isWarriorTurn(){
-        return turnManager.isWarriorTurn();
+    public void warriorBlock() {
+        if (warriorTakenTurn || !isPlayerTurn) {
+            return;
+        }
+
     }
 
-    public boolean isMageTurn(){
-        return turnManager.isWarriorTurn();
+    public void mageFireball() {
+        if (mageTakenTurn || !isPlayerTurn) {
+            return;
+        }
+
     }
 
-    public void switchTurns(){
-        turnManager.switchTurns();
+    public void mageHeal() {
+        if (mageTakenTurn || !isPlayerTurn) {
+            return;
+        }
+
     }
 
-    public void endTurn(){}
+    public void mageBolt() {
+        if (mageTakenTurn || !isPlayerTurn) {
+            return;
+        }
+
+    }
 
 
+    public void switchTurns() {
+        if (isPlayerTurn && warriorTakenTurn && mageTakenTurn) {
+            isPlayerTurn = false;
+        }
+        if (!isPlayerTurn) {
+            isPlayerTurn = true;
+            warriorTakenTurn = false;
+            mageTakenTurn = false;
+        }
+    }
 }

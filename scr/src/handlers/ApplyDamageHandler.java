@@ -1,5 +1,7 @@
 package handlers;
 
+import domain.Action;
+
 /**
  * -----------------------------------------------------------------------------
  * Class Name: ApplyDamageResponsibility
@@ -11,14 +13,9 @@ package handlers;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class ApplyDamageHandler implements Handler {
+public class ApplyDamageHandler extends Handler {
     @Override
-    public void handle() {
-
-    }
-
-    @Override
-    public void setNext() {
-
+    protected void process(Action action) {
+        action.defender.takeDamage(action.finalDamage);
     }
 }

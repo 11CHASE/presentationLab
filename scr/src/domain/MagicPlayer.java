@@ -13,7 +13,7 @@ package domain;
  */
 public class MagicPlayer extends AbstractPlayer{
     private final Image IMAGE = Image.MAGE;
-
+    private final int healAmount = 10;
 
     public MagicPlayer(){
         super();
@@ -36,4 +36,7 @@ public class MagicPlayer extends AbstractPlayer{
         return IMAGE;
     }
 
+    public int getHealAmount() {
+        return healAmount;
+    }
 }

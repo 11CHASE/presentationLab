@@ -12,4 +12,35 @@ package handlers;
  * -----------------------------------------------------------------------------
  */
 public class ActionChainFactory {
+
+    public Handler createAttackChain() {
+        Handler  chain = new StunHandler();
+        chain
+                .setNext(new BuffHandler())
+                .setNext(new ShieldHandler())
+                .setNext(new ApplyDamageHandler())
+                .setNext(new DeathHandler());
+
+        return chain;
+    }
+
+    public Handler HealChain() {
+        Handler  chain = new StunHandler();
+        chain
+                .setNext(new HealHandler());
+        return chain;
+    }
+
+    public Handler createEnemyAIChain() {
+        Handler  chain = new StunHandler();
+        chain
+                .setNext(new BuffHandler())
+                .setNext(new EnemyDecisionHandler())
+                .setNext(new ShieldHandler())
+                .setNext(new ApplyDamageHandler())
+                .setNext(new DeathHandler());
+
+        return chain;
+    }
 }
+
