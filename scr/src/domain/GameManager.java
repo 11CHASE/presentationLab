@@ -88,6 +88,104 @@ public class GameManager {
 
     }
 
+    public void flyingEnemyTurn(){
+        int r = (int)(Math.random() * 2);  // 0, 1
+        switch (r){
+            case 0: // heal
+                flyingEnemyHeal();
+                break;
+            case 1: // attack
+                flyingEnemyAttack();
+                break;
+            case 3:
+
+        }
+    }
+
+    public void flyingEnemyAttack(){
+        int r = (int)(Math.random() * 2);  // 0, 1
+
+        switch (r) {
+            case 0: // attack Warrior
+                Action attackWarrior = new Action(bird, warrior);
+                attackWarrior.setBaseDamage(bird.getAttackDamage());
+
+                Handler attackWarriorChain = factory.createHealChain();
+                attackWarriorChain.handle(attackWarrior);
+                break;
+            case 1: // attack mage
+                Action attackMage = new Action(bird, mage);
+                attackMage.setBaseDamage(bird.getAttackDamage());
+
+                Handler attackMageChain = factory.createHealChain();
+                attackMageChain.handle(attackMage);
+                break;
+        }
+    }
+
+    public void flyingEnemyHeal(){
+        int r = (int)(Math.random() * 2);  // 0, 1
+
+        switch (r) {
+            case 0: // heal self
+                Action healSelf = new Action(bird, bird);
+                healSelf.setBaseDamage(warrior.getSlashDamage());
+
+                Handler chainHealSelf = factory.createHealChain();
+                chainHealSelf.handle(healSelf);
+                break;
+            case 1: // heal goblin
+                Action healGoblin = new Action(bird, goblin);
+                healGoblin.setBaseDamage(warrior.getSlashDamage());
+
+                Handler chainHealGoblin = factory.createHealChain();
+                chainHealGoblin.handle(healGoblin);
+                break;
+        }
+    }
+
+
+    public void goblinEnemyTurn(){
+        int r = (int)(Math.random() * 2);  // 0, 1
+        switch (r){
+            case 0: // shield
+                goblinEnemyShield();
+                break;
+            case 1: // attack
+                goblinEnemyAttack();
+                break;
+            case 3:
+
+        }
+    }
+
+    public void goblinEnemyAttack(){
+        int r = (int)(Math.random() * 2);  // 0, 1
+
+        switch (r) {
+            case 0: // attack Warrior
+                Action attackWarrior = new Action(goblin, warrior);
+                attackWarrior.setBaseDamage(goblin.getAttackDamage());
+
+                Handler attackWarriorChain = factory.createHealChain();
+                attackWarriorChain.handle(attackWarrior);
+                break;
+            case 1: // attack mage
+                Action attackMage = new Action(goblin, mage);
+                attackMage.setBaseDamage(goblin.getAttackDamage());
+
+                Handler attackMageChain = factory.createHealChain();
+                attackMageChain.handle(attackMage);
+                break;
+        }
+    }
+
+    public void goblinEnemyShield(){
+        Action shield = new Action(goblin, goblin);
+        Handler chainShield = factory.createShieldChain();
+        chainShield.handle(shield);
+    }
+
 
     public void switchTurns() {
         if (isPlayerTurn && warriorTakenTurn && mageTakenTurn) {
@@ -98,5 +196,13 @@ public class GameManager {
             warriorTakenTurn = false;
             mageTakenTurn = false;
         }
+    }
+
+    public AbstractCharacter getWarriorPlayer(){
+        return warrior;
+    }
+
+    public AbstractCharacter getMagePlayer(){
+        return mage;
     }
 }

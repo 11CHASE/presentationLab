@@ -24,6 +24,14 @@ public class Action {
         this.defender = defender;
     }
 
+    public Action(AbstractCharacter attacker){
+        this.attacker = attacker;
+    }
+
+    public void setDefender(AbstractCharacter defender){
+        this.defender = defender;
+    }
+
     public AbstractCharacter getAttacker() {
         return attacker;
     }

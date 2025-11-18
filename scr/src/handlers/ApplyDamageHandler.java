@@ -16,6 +16,8 @@ import domain.Action;
 public class ApplyDamageHandler extends Handler {
     @Override
     protected void process(Action action) {
+        if (action.cancelled){return;}
+
         action.defender.takeDamage(action.finalDamage);
     }
 }

@@ -14,32 +14,25 @@ package handlers;
 public class ActionChainFactory {
 
     public Handler createAttackChain() {
-        Handler  chain = new StunHandler();
-        chain
-                .setNext(new BuffHandler())
+        Handler  chain = new StunnedHandler(); // check if attacker is stunned
+        chain   .setNext(new BuffHandler()) // check if attacker has attack buff
                 .setNext(new ShieldHandler())
                 .setNext(new ApplyDamageHandler())
+                .setNext(new CriticalHandler())
+                .setNext(new StunHandler())
                 .setNext(new DeathHandler());
-
         return chain;
     }
 
-    public Handler HealChain() {
-        Handler  chain = new StunHandler();
-        chain
-                .setNext(new HealHandler());
+    public Handler createShieldChain(){
+        Handler chain = new StunnedHandler();
+        chain.  setNext(new ShieldHandler());
         return chain;
     }
 
-    public Handler createEnemyAIChain() {
-        Handler  chain = new StunHandler();
-        chain
-                .setNext(new BuffHandler())
-                .setNext(new EnemyDecisionHandler())
-                .setNext(new ShieldHandler())
-                .setNext(new ApplyDamageHandler())
-                .setNext(new DeathHandler());
-
+    public Handler createHealChain() {
+        Handler  chain = new StunnedHandler();
+        chain   .setNext(new HealHandler());
         return chain;
     }
 }

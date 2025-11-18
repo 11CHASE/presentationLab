@@ -13,8 +13,8 @@ package domain;
  */
 public class WarriorPlayer extends AbstractPlayer {
     private final Image IMAGE = Image.WARRIOR;
-    private final int slashDamage = 10;
-    private final int stabDamage = 7;
+    private final int slashDamage = 8;
+    private final int stabDamage = 4;
     private final int block = 5;
 
     public WarriorPlayer(){}

@@ -13,7 +13,7 @@ package domain;
  */
 public class GoblinEnemy extends AbstractEnemy{
     private final Image IMAGE = Image.GOBLIN;
-
+    private final int attackDamage = 10;
 
     public GoblinEnemy(){
         super();
@@ -22,5 +22,9 @@ public class GoblinEnemy extends AbstractEnemy{
     @Override
     Image getImage() {
         return IMAGE;
+    }
+
+    public int getAttackDamage() {
+        return attackDamage;
     }
 }
