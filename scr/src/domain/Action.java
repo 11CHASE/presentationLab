@@ -17,6 +17,7 @@ public class Action {
     public int baseDamage;
     public int finalDamage;
     public boolean cancelled = false;
+    public final int fireDamage = 4;
 
     public Action(AbstractCharacter attacker,
                        AbstractCharacter defender){

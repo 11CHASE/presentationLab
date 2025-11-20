@@ -16,9 +16,11 @@ public abstract class AbstractCharacter {
     protected int shield = 0;
     protected int health;
     protected int attackMultiplier = 1;
+    protected int healAmount = 10;
+
     protected boolean Stunned = false;
     protected boolean dead = false;
-    protected int healAmount = 10;
+    protected boolean onFire = false;
 
     public AbstractCharacter(){
         this.health = maxHealth;
@@ -41,6 +43,7 @@ public abstract class AbstractCharacter {
     public void setShield(int shield){
         this.shield=shield;
     }
+
     public int getShield() {return shield;}
 
     public int getAttackMultiplier() {
@@ -69,5 +72,13 @@ public abstract class AbstractCharacter {
 
     public int getMaxHealth(){
         return maxHealth;
+    }
+
+    public void setOnFire(boolean onFire){
+        this.onFire = onFire;
+    }
+
+    public boolean isOnFire() {
+        return onFire;
     }
 }

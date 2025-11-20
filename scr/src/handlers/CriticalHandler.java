@@ -17,7 +17,10 @@ import java.util.Random;
 public class CriticalHandler extends Handler{
     @Override
     protected void process(Action action) {
-        float multiplier = Math.round((1 + Math.random()) * 100);
-        action.finalDamage = (int)(action.finalDamage * multiplier);
+        float chance = Math.round((Math.random()) * 100);
+        if (chance> 80) {
+            float multiplier = Math.round((1 + Math.random()) / 100);
+            action.finalDamage = (int) (action.finalDamage * multiplier);
+        }
     }
 }

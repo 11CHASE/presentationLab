@@ -17,5 +17,6 @@ public class BuffHandler extends Handler{
     @Override
     protected void process(Action action) {
         action.finalDamage = (action.baseDamage * action.attacker.getAttackMultiplier());
+        action.attacker.setAttackMultiplier(1);
     }
 }

@@ -48,6 +48,6 @@ public class TurnManager {
     }
 
     public boolean isMageTurn(){
-        return (currentTurn.get(currentTurnIndex)) instanceof MagicPlayer;
+        return (currentTurn.get(currentTurnIndex)) instanceof MagePlayer;
     }
 }
