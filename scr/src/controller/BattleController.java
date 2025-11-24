@@ -18,6 +18,7 @@ import javafx.scene.image.ImageView;
 import javafx.application.Platform;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.scene.control.ProgressBar;
 
 /**
  * Course SWE2410-121
@@ -52,6 +53,14 @@ public class BattleController {
     private Label abilityDesc;
     @FXML
     private AnchorPane rootPane;
+    @FXML
+    private ProgressBar swordHeroHealthBar;
+    @FXML
+    private ProgressBar magicHeroHealthBar;
+    @FXML
+    private ProgressBar swordEnemyHealthBar;
+    @FXML
+    private ProgressBar flyingEnemyHealthBar;
 
     private Image wingUpImg;
     private Image wingDownImg;
@@ -107,6 +116,7 @@ public class BattleController {
     private static final double STAB_CONTACT_SHIFT = 40;
     private boolean magicHeroInCast = false;
     private boolean awaitingMagicTarget = false;
+    private boolean selectionPromptActive = false;
 
     private enum MagicAbility { NONE, FIREBALL, BOLT, HEAL }
     private MagicAbility pendingMagicAbility = MagicAbility.NONE;
@@ -270,6 +280,7 @@ public class BattleController {
      */
     private void wireAbilityHoverHandlers(ImageView icon) {
         icon.setOnMouseEntered(e -> {
+            if (selectionPromptActive) return;
             AbilityInfo info = abilityByIcon.get(icon);
             if (info == null) return;
             abilityTitle.setText(info.title());
@@ -279,11 +290,13 @@ public class BattleController {
         });
 
         icon.setOnMouseMoved(e -> {
+            if (selectionPromptActive) return;
             if (!abilityInfoPane.isVisible()) return;
             positionAbilityPaneNear(icon, e.getSceneX(), e.getSceneY());
         });
 
         icon.setOnMouseExited(e -> {
+            if (selectionPromptActive) return; // keep the "Select Target" prompt visible
             abilityInfoPane.setVisible(false);
         });
     }
@@ -322,7 +335,17 @@ public class BattleController {
         } else {
             msg = "Choose a target.";
         }
-        showTemporaryMessage("Select Target", msg);
+
+        // Show a persistent selection prompt (no auto-hide timer)
+        selectionPromptActive = true;
+        abilityTitle.setText("Select Target");
+        abilityDesc.setText(msg);
+        abilityInfoPane.setVisible(true);
+
+        double x = (abilityInfoPane.getParent().getLayoutBounds().getWidth()  - abilityInfoPane.getPrefWidth()) / 2.0;
+        double y = (abilityInfoPane.getParent().getLayoutBounds().getHeight() - 100.0);
+        abilityInfoPane.setLayoutX(x);
+        abilityInfoPane.setLayoutY(y);
     }
 
     private void handleEnemyClicked(ImageView enemy) {
@@ -331,6 +354,8 @@ public class BattleController {
         MagicAbility ability = pendingMagicAbility;
         awaitingMagicTarget = false;
         pendingMagicAbility = MagicAbility.NONE;
+        selectionPromptActive = false;
+        abilityInfoPane.setVisible(false);
 
         if (ability == MagicAbility.FIREBALL) {
             playMagicFireballAnimation(enemy);
@@ -345,6 +370,8 @@ public class BattleController {
         MagicAbility ability = pendingMagicAbility;
         awaitingMagicTarget = false;
         pendingMagicAbility = MagicAbility.NONE;
+        selectionPromptActive = false;
+        abilityInfoPane.setVisible(false);
 
         if (ability == MagicAbility.HEAL) {
             playMagicHealAnimation(ally);
