@@ -1,5 +1,7 @@
 package handlers;
 
+import domain.Action;
+
 /**
  * -----------------------------------------------------------------------------
  * Class Name: ShieldResponsibility
@@ -11,14 +13,11 @@ package handlers;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class ShieldHandler implements Handler {
-
+public class ShieldHandler extends Handler {
     @Override
-    public void handle() {
-    }
-
-    @Override
-    public void setNext() {
+    protected void process(Action action) {
+        action.finalDamage -= action.defender.getShield();
+        action.finalDamage = Math.max(0, action.finalDamage);
     }
 
 }

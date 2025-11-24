@@ -13,7 +13,11 @@ package domain;
  */
 public class FlyingEnemy extends AbstractEnemy{
     private final Image IMAGE = Image.BIRD;
+    private final int attackDamage = 7;
 
+    public int getAttackDamage() {
+        return attackDamage;
+    }
 
     public FlyingEnemy(){
         super();

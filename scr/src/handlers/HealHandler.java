@@ -1,5 +1,7 @@
 package handlers;
 
+import domain.Action;
+
 /**
  * -----------------------------------------------------------------------------
  * Class Name: HealResponsibility
@@ -11,11 +13,17 @@ package handlers;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class HealHandler implements Handler {
+public class HealHandler extends Handler {
     @Override
-    public void handle() {
-    }
-    @Override
-    public void setNext() {
+    protected void process(Action action) {
+        if (action.defender.getHealth() + action.attacker.getHealAmount()>=
+                action.defender.getMaxHealth()) // if targets health will be over max health when healed
+        {
+            action.defender.heal(action.defender.getMaxHealth()
+                    -action.defender.getHealth());// the character heals to max hp
+        }
+        else{
+            action.defender.heal(action.attacker.getHealAmount());
+        }
     }
 }

@@ -11,24 +11,14 @@ package domain;
  * @since 10/29/25
  * -----------------------------------------------------------------------------
  */
-public class MagicPlayer extends AbstractPlayer{
+public class MagePlayer extends AbstractPlayer{
     private final Image IMAGE = Image.MAGE;
+    private final int fireballDamage = 10;
+    private final int healAmount = 10;
+    private final int boltDamage = 7;
 
-
-    public MagicPlayer(){
+    public MagePlayer(){
         super();
-    }
-
-    public void fireball(){
-        
-    }
-
-    public void bolt(){
-
-    }
-
-    public void heal(){
-
     }
 
     @Override
@@ -36,4 +26,15 @@ public class MagicPlayer extends AbstractPlayer{
         return IMAGE;
     }
 
+    public int getHealAmount() {
+        return healAmount;
+    }
+
+    public int getFireballDamage() {
+        return fireballDamage;
+    }
+
+    public int getBoltDamage(){
+        return boltDamage;
+    }
 }

@@ -772,4 +772,9 @@ public class BattleController {
     private void stopFlapAnimation() {
         if (flapLoop != null) flapLoop.stop();
     }
+
+    // kill method for each character
+    // health bar set method for each character
+    // end turn button
+    // way to select enemy to attack
 }

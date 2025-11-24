@@ -13,15 +13,23 @@ package domain;
  */
 public class WarriorPlayer extends AbstractPlayer {
     private final Image IMAGE = Image.WARRIOR;
+    private final int slashDamage = 8;
+    private final int stabDamage = 4;
+    private final int block = 5;
 
     public WarriorPlayer(){}
 
-    public void slash(){}
+    public int getBlock() {
+        return block;
+    }
 
-    public void stab(){}
+    public int getSlashDamage(){
+        return slashDamage;
+    }
 
-    public void shield(){}
-
+    public int getStabDamage(){
+        return stabDamage;
+    }
 
     @Override
     Image getImage() {
